@@ -70,7 +70,7 @@ Base URL: `https://fraud.payven.com.tr/api/v1`. API anahtarınızda **`fraud`** 
 | Kontrol logları | `GET /fraud/logs` | [Uyarılar ve Loglar](/fraud/alerts) |
 | Dashboard özeti | `GET /fraud/dashboard/stats` | [Uyarılar ve Loglar](/fraud/alerts) |
 | Kara liste | `GET/POST /fraud/blacklist`, `DELETE /fraud/blacklist/{id}` | [Kara Liste ve Bayi Politikası](/fraud/blacklist) |
-| Bayi politikası | `GET/PATCH /fraud/merchants/{merchant_id}/policy` | [Kara Liste ve Bayi Politikası](/fraud/blacklist) |
+| Bayi politikası | `GET/PATCH /fraud/merchant-policy` (bayi `X-Merchant-Id` başlığından) | [Kara Liste ve Bayi Politikası](/fraud/blacklist) |
 
 Yetkiler izin tabanlıdır (`Fraud.CanViewRules`, `Fraud.CanManageRules`, `Fraud.CanViewAlerts`, `Fraud.CanManageAlerts`, `Fraud.CanViewBlacklist`, `Fraud.CanManageBlacklist`, `Fraud.CanViewLogs`, `Fraud.CanViewMerchantPolicies`, `Fraud.CanManageMerchantPolicies`, `Fraud.CanViewDashboard`). Görüntüleme izinleri dört rolde (tenant-admin, tenant-user, merchant-admin, merchant-user), yönetim izinleri `tenant-admin` ve `merchant-admin`'de varsayılan olarak vardır. Uyarı ve kural uçları ayrıca `fraud.alerts.review` ve `fraud.rules.custom` alt-feature'larına bağlıdır; tenant'ta kapalıysa izin düşer ve `403` döner.
 

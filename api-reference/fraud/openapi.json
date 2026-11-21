@@ -1050,20 +1050,10 @@
         "summary": "Fraud log kayıtlarını listele"
       }
     },
-    "/api/v1/fraud/merchants/{merchant_id}/policy": {
+    "/api/v1/fraud/merchant-policy": {
       "get": {
         "tags": [
           "TenantFraudMerchantPolicies"
-        ],
-        "parameters": [
-          {
-            "name": "merchant_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
         ],
         "responses": {
           "200": {
@@ -1101,16 +1091,6 @@
       "patch": {
         "tags": [
           "TenantFraudMerchantPolicies"
-        ],
-        "parameters": [
-          {
-            "name": "merchant_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
         ],
         "requestBody": {
           "content": {

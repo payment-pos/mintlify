@@ -439,7 +439,7 @@
           "request": {
             "method": "GET",
             "url": {
-              "raw": "{{identity_base_url}}/api/{{api_version}}/merchants/{{merchant_id}}",
+              "raw": "{{identity_base_url}}/api/{{api_version}}/merchants/current",
               "host": [
                 "{{identity_base_url}}"
               ],
@@ -447,9 +447,16 @@
                 "api",
                 "{{api_version}}",
                 "merchants",
-                "{{merchant_id}}"
+                "current"
               ]
-            }
+            },
+            "header": [
+              {
+                "key": "X-Merchant-Id",
+                "value": "{{merchant_id}}",
+                "type": "text"
+              }
+            ]
           }
         },
         {
@@ -502,6 +509,11 @@
               {
                 "key": "Content-Type",
                 "value": "application/json"
+              },
+              {
+                "key": "X-Merchant-Id",
+                "value": "{{merchant_id}}",
+                "type": "text"
               }
             ],
             "body": {
@@ -509,7 +521,7 @@
               "raw": "{\n  \"name\": \"Acme Trading AS (Guncel)\",\n  \"email\": \"yeni@acme.example.com\",\n  \"contact_phone\": \"+902121112299\"\n}"
             },
             "url": {
-              "raw": "{{identity_base_url}}/api/{{api_version}}/merchants/{{merchant_id}}",
+              "raw": "{{identity_base_url}}/api/{{api_version}}/merchants/current",
               "host": [
                 "{{identity_base_url}}"
               ],
@@ -517,7 +529,7 @@
                 "api",
                 "{{api_version}}",
                 "merchants",
-                "{{merchant_id}}"
+                "current"
               ]
             }
           }
@@ -527,7 +539,7 @@
           "request": {
             "method": "DELETE",
             "url": {
-              "raw": "{{identity_base_url}}/api/{{api_version}}/merchants/{{merchant_id}}",
+              "raw": "{{identity_base_url}}/api/{{api_version}}/merchants/current",
               "host": [
                 "{{identity_base_url}}"
               ],
@@ -535,10 +547,17 @@
                 "api",
                 "{{api_version}}",
                 "merchants",
-                "{{merchant_id}}"
+                "current"
               ]
             },
-            "description": "Hard delete. Auth: `tenant-admin`."
+            "description": "Hard delete. Auth: `tenant-admin`.",
+            "header": [
+              {
+                "key": "X-Merchant-Id",
+                "value": "{{merchant_id}}",
+                "type": "text"
+              }
+            ]
           }
         }
       ]
@@ -630,18 +649,24 @@
           "request": {
             "method": "GET",
             "url": {
-              "raw": "{{vpos_base_url}}/api/{{api_version}}/merchants/{{merchant_id}}/bank-profiles",
+              "raw": "{{vpos_base_url}}/api/{{api_version}}/merchant-bank-profiles/current-merchant",
               "host": [
                 "{{vpos_base_url}}"
               ],
               "path": [
                 "api",
                 "{{api_version}}",
-                "merchants",
-                "{{merchant_id}}",
-                "bank-profiles"
+                "merchant-bank-profiles",
+                "current-merchant"
               ]
-            }
+            },
+            "header": [
+              {
+                "key": "X-Merchant-Id",
+                "value": "{{merchant_id}}",
+                "type": "text"
+              }
+            ]
           }
         },
         {
@@ -664,6 +689,11 @@
               {
                 "key": "Content-Type",
                 "value": "application/json"
+              },
+              {
+                "key": "X-Merchant-Id",
+                "value": "{{merchant_id}}",
+                "type": "text"
               }
             ],
             "body": {
@@ -671,16 +701,14 @@
               "raw": "{\n  \"connector_config_id\": \"{{connector_config_id}}\",\n  \"sub_merchant_id\": \"700000000001\",\n  \"sub_merchant_name\": \"Acme Mart #1\",\n  \"sub_merchant_mcc\": \"5411\",\n  \"sub_merchant_city\": \"Istanbul\",\n  \"sub_merchant_country_code\": \"792\",\n  \"sub_merchant_postal_code\": \"34000\",\n  \"extra_properties\": {\n    \"terminal_sub_id\": \"VP000001\"\n  },\n  \"require_cvv\": true,\n  \"allow_non_3d\": false\n}"
             },
             "url": {
-              "raw": "{{vpos_base_url}}/api/{{api_version}}/merchants/{{merchant_id}}/bank-profiles",
+              "raw": "{{vpos_base_url}}/api/{{api_version}}/merchant-bank-profiles",
               "host": [
                 "{{vpos_base_url}}"
               ],
               "path": [
                 "api",
                 "{{api_version}}",
-                "merchants",
-                "{{merchant_id}}",
-                "bank-profiles"
+                "merchant-bank-profiles"
               ]
             },
             "description": "**Alanlar:**\n- `connector_config_id` (zorunlu) — Connector Konfigleri klasorunden alin\n- `sub_merchant_id` — bankanin bayiye verdigi alt-uye/terminal id\n- `sub_merchant_country_code` — ISO 3166-1 numeric (default 792 = Turkiye)\n- `extra_properties` — bankaya ozel ek alanlar (snake_case)\n- `require_cvv` (default true), `allow_non_3d` (default false)\n\nAyni `merchant_id + connector_config_id` ile ikinci create -> 409 Conflict."
@@ -736,6 +764,11 @@
               {
                 "key": "Content-Type",
                 "value": "application/json"
+              },
+              {
+                "key": "X-Merchant-Id",
+                "value": "{{merchant_id}}",
+                "type": "text"
               }
             ],
             "body": {
@@ -743,16 +776,14 @@
               "raw": "{\n  \"sub_merchant_id\": \"700000000001\",\n  \"sub_merchant_name\": \"Acme Mart #1 (Guncel)\",\n  \"sub_merchant_mcc\": \"5411\",\n  \"sub_merchant_city\": \"Istanbul\",\n  \"sub_merchant_country_code\": \"792\",\n  \"extra_properties\": { \"terminal_sub_id\": \"VP000001\" },\n  \"require_cvv\": true,\n  \"allow_non_3d\": false\n}"
             },
             "url": {
-              "raw": "{{vpos_base_url}}/api/{{api_version}}/merchants/{{merchant_id}}/bank-profiles/{{bank_profile_id}}",
+              "raw": "{{vpos_base_url}}/api/{{api_version}}/merchant-bank-profiles/{{bank_profile_id}}",
               "host": [
                 "{{vpos_base_url}}"
               ],
               "path": [
                 "api",
                 "{{api_version}}",
-                "merchants",
-                "{{merchant_id}}",
-                "bank-profiles",
+                "merchant-bank-profiles",
                 "{{bank_profile_id}}"
               ]
             }
@@ -763,19 +794,24 @@
           "request": {
             "method": "DELETE",
             "url": {
-              "raw": "{{vpos_base_url}}/api/{{api_version}}/merchants/{{merchant_id}}/bank-profiles/{{bank_profile_id}}",
+              "raw": "{{vpos_base_url}}/api/{{api_version}}/merchant-bank-profiles/{{bank_profile_id}}",
               "host": [
                 "{{vpos_base_url}}"
               ],
               "path": [
                 "api",
                 "{{api_version}}",
-                "merchants",
-                "{{merchant_id}}",
-                "bank-profiles",
+                "merchant-bank-profiles",
                 "{{bank_profile_id}}"
               ]
-            }
+            },
+            "header": [
+              {
+                "key": "X-Merchant-Id",
+                "value": "{{merchant_id}}",
+                "type": "text"
+              }
+            ]
           }
         }
       ]

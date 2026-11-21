@@ -70,11 +70,12 @@ Bayi politikası, bir bayi için **süreç bazında** fraud kontrolünü kapatma
 `Fraud.CanViewMerchantPolicies` (okuma), `Fraud.CanManageMerchantPolicies` (yazma) izni gerekir.
 
 ```bash
-curl https://fraud.payven.com.tr/api/v1/fraud/merchants/M-IST-001/policy \
+curl https://fraud.payven.com.tr/api/v1/fraud/merchant-policy \
+  -H "X-External-Merchant-Id: M-IST-001" \
   -H "Authorization: Bearer $PAYVEN_TOKEN"
 ```
 
-Route'taki `{merchant_id}` bayinin **external id**'sidir (`M-IST-001`). Bayi kapsamlı çağıranda route değeri yok sayılır ve kendi bayisi kullanılır.
+Bayi istekte yol, sorgu ya da gövdeyle **gönderilmez**; `X-Merchant-Id` (Guid) ya da `X-External-Merchant-Id` (`M-IST-001`) başlığından okunur. Bayi kapsamlı çağıranda kendi bayisi kullanılır. Başlık yoksa `400 merchant_context_missing` döner.
 
 ```json
 {
@@ -91,7 +92,8 @@ Route'taki `{merchant_id}` bayinin **external id**'sidir (`M-IST-001`). Bayi kap
 Güncelleme (`PATCH`, süreç başına upsert):
 
 ```bash
-curl -X PATCH https://fraud.payven.com.tr/api/v1/fraud/merchants/M-IST-001/policy \
+curl -X PATCH https://fraud.payven.com.tr/api/v1/fraud/merchant-policy \
+  -H "X-External-Merchant-Id: M-IST-001" \
   -H "Authorization: Bearer $PAYVEN_TOKEN" -H "Content-Type: application/json" \
   -d '{ "policies": [ { "process": "sanal_pos", "enabled": false, "reason": "Pilot dönemi" } ] }'
 ```

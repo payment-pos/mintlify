@@ -30,8 +30,8 @@ sequenceDiagram
 Komisyon ve bekleme davranışı profilde tanımlanır. **Split gönderilen her alt bayinin profili zorunludur** (yoksa `422 sub_merchant_profile_missing`); profil, alt bayinin `merchant_id`'si üzerine yazılır. Bekleme süresi ve otomatik serbest bırakma ana bayinin profilinden okunur; ana bayinin profili yoksa varsayılan bekleme süresi 7 gündür.
 
 ```http
-GET /api/v1/merchants/{merchant_id}/marketplace-profile    # Profil yoksa 204
-PUT /api/v1/merchants/{merchant_id}/marketplace-profile    # Oluştur / güncelle
+GET /api/v1/merchant-marketplace-profile    # Bayi X-Merchant-Id başlığından; profil yoksa 204
+PUT /api/v1/merchant-marketplace-profile    # Oluştur / güncelle (bayi başlıktan)
 ```
 
 Okuma `CanViewMarketplaceProfile`, yazma `CanManageMarketplaceProfile` (varsayılan: `tenant-admin`, `merchant-admin`).
